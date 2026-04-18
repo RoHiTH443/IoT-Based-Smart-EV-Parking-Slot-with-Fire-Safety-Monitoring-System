@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartPark | Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#ff5722",
+                    "on-primary": "#5f1500",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "on-tertiary-container": "#1f2c31",
+                    "on-tertiary-fixed": "#101d23",
+                    "on-error-container": "#ffdad6",
+                    "on-error": "#690005",
+                    "surface-dim": "#10141a",
+                    "on-secondary-fixed-variant": "#454747",
+                    "on-surface-variant": "#e4beb4",
+                    "surface-container": "#1c2026",
+                    "tertiary-fixed": "#d7e5ec",
+                    "on-primary-fixed": "#3b0900",
+                    "secondary-container": "#454747",
+                    "on-primary-fixed-variant": "#862200",
+                    "surface-bright": "#353940",
+                    "surface": "#10141a",
+                    "on-tertiary": "#253238",
+                    "surface-container-highest": "#31353c",
+                    "on-surface": "#dfe2eb",
+                    "on-tertiary-fixed-variant": "#3c494f",
+                    "error": "#ffb4ab",
+                    "surface-container-low": "#181c22",
+                    "inverse-surface": "#dfe2eb",
+                    "secondary": "#c6c6c7",
+                    "tertiary-container": "#85939a",
+                    "inverse-primary": "#b02f00",
+                    "surface-container-lowest": "#0a0e14",
+                    "secondary-fixed": "#e2e2e2",
+                    "background": "#10141a",
+                    "on-primary-container": "#541200",
+                    "primary": "#ffb5a0",
+                    "outline-variant": "#5b4039",
+                    "on-secondary-container": "#b4b5b5",
+                    "on-secondary": "#2f3131",
+                    "tertiary": "#bbc9d0",
+                    "on-background": "#dfe2eb",
+                    "surface-variant": "#31353c",
+                    "primary-fixed": "#ffdbd1",
+                    "surface-container-high": "#262a31",
+                    "primary-fixed-dim": "#ffb5a0",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "outline": "#ab8980",
+                    "surface-tint": "#ffb5a0",
+                    "tertiary-fixed-dim": "#bbc9d0",
+                    "inverse-on-surface": "#2d3137"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .backdrop-blur-custom {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body m-0 p-0 overflow-hidden select-none">
+<!-- Hero Background Layer -->
+<div class="fixed inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="black sports car parked in an urban setting" src="https://images.pexels.com/photos/28986830/pexels-photo-28986830.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920&amp;fit=crop"/>
+<div class="absolute inset-0 bg-background/40"></div>
+</div>
+<!-- Top Navigation -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-12 py-8 max-w-none bg-transparent">
+<!-- <div class="text-2xl font-bold tracking-tighter text-white font-headline">SMARTPARK</div>
+<nav class="hidden md:flex items-center gap-10 font-headline text-white uppercase tracking-widest text-sm">
+<a class="text-white/70 hover:text-white transition-colors" href="#">Overview</a>
+<a class="text-white/70 hover:text-white transition-colors" href="#">Status</a>
+<a class="text-white/70 hover:text-white transition-colors" href="#">Contact</a>
+<span class="material-symbols-outlined cursor-pointer hover:text-orange-500 transition-all duration-300">help_outline</span>
+</nav> -->
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 grid grid-cols-1 md:grid-cols-2 h-screen w-full">
+<!-- Left Side -->
+<div class="flex flex-col justify-center px-12 md:px-24 h-full">
+<div class="mb-auto"></div>
+<div class="max-w-xl">
+<h1 class="font-headline font-bold text-white text-4xl md:text-6xl tracking-tight leading-tight mb-8">
+          IoT-Based Smart EV Parking Slot with Fire &amp; Safety Monitoring System
+        </h1>
+<p class="font-body text-white/80 text-lg md:text-xl font-light leading-relaxed max-w-md">
+                    Continue monitoring and managing your smart parking operations with real-time visibility.
+                </p>
+</div>
+<div class="mt-auto pb-24 flex items-center gap-8">
+<a class="text-white/80 hover:text-white transition-opacity" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-white/80 hover:text-white transition-opacity" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+<a class="text-white/80 hover:text-white transition-opacity" href="#"><span class="material-symbols-outlined">rss_feed</span></a>
+<a class="text-white/80 hover:text-white transition-opacity" href="#"><span class="material-symbols-outlined">play_circle</span></a>
+</div>
+</div>
+<!-- Right Side -->
+<div class="flex flex-col items-end justify-center px-12 md:px-24 h-full">
+<div class="w-full max-w-md bg-surface-container-low/80 backdrop-blur-custom p-10 rounded-xl shadow-2xl">
+<h2 class="font-headline text-white text-4xl font-semibold mb-10 tracking-tight">Sign in</h2>
+<form action="parking-slots.html" class="space-y-8" method="get">
+<div class="flex flex-col space-y-2">
+<label class="font-label text-on-surface-variant text-sm uppercase tracking-widest font-medium" for="email">Email Address</label>
+<input class="bg-transparent border-t-0 border-x-0 border-b border-outline/30 text-white p-0 py-3 focus:ring-0 focus:border-primary transition-colors font-body text-lg placeholder:text-white/10" id="email" name="email" placeholder="controller@smartpark.com" type="email"/>
+</div>
+<div class="flex flex-col space-y-2">
+<label class="font-label text-on-surface-variant text-sm uppercase tracking-widest font-medium" for="password">Password</label>
+<input class="bg-transparent border-t-0 border-x-0 border-b border-outline/30 text-white p-0 py-3 focus:ring-0 focus:border-primary transition-colors font-body text-lg placeholder:text-white/10" id="password" name="password" placeholder="••••••••" type="password"/>
+</div>
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-3 cursor-pointer group" for="remember">
+<input class="rounded-none bg-transparent border-outline/40 text-primary-container focus:ring-0 focus:ring-offset-0 w-5 h-5" id="remember" type="checkbox"/>
+<span class="text-on-surface-variant text-sm font-medium tracking-wide group-hover:text-white transition-colors">Remember Me</span>
+</label>
+</div>
+<button class="w-full bg-primary-container text-on-primary font-headline font-bold py-4 rounded-sm tracking-widest uppercase text-sm hover:scale-[0.98] active:opacity-80 transition-all duration-300 shadow-lg shadow-primary-container/20" type="submit">
+                        Sign in now
+                    </button>
+<div class="pt-2 text-center">
+<a class="text-on-surface-variant/60 hover:text-white text-xs font-label uppercase tracking-widest transition-colors" href="#">Lost your password?</a>
+</div>
+</form>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="fixed bottom-0 left-0 w-full z-50 flex justify-between items-center px-12 py-6 bg-transparent">
+<div class="font-['Manrope'] text-[10px] tracking-widest uppercase text-white/40">
+            © 2026 SMARTPARK CONTROL PLATFORM.
+        </div>
+<!-- <div class="flex items-center gap-6">
+<a class="font-['Manrope'] text-[10px] tracking-widest uppercase text-white/40 hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="font-['Manrope'] text-[10px] tracking-widest uppercase text-white/40 hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="font-['Manrope'] text-[10px] tracking-widest uppercase text-white/40 hover:text-white transition-colors" href="#">Cookies</a>
+<a class="font-['Manrope'] text-[10px] tracking-widest uppercase text-white/40 hover:text-white transition-colors" href="#">Contact</a>
+</div> -->
+</footer>
+</body></html>

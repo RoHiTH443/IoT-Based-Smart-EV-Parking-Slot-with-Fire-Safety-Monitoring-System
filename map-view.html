@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>SmartPark | Map View</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "#10141a",
+            surface: "#1c2026",
+            "surface-2": "#262a31",
+            text: "#dfe2eb",
+            muted: "#9aa0b4",
+            primary: "#0D47A1",
+            available: "#34d399",
+            occupied: "#f87171",
+            reserved: "#fbbf24"
+          },
+          fontFamily: {
+            headline: ["Space Grotesk"],
+            body: ["Inter"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-image:
+        linear-gradient(rgba(16, 20, 26, 0.58), rgba(16, 20, 26, 0.75)),
+        url('https://images.unsplash.com/photo-1658863567312-fcaf9a15bc6f?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    @media (max-width: 1024px) {
+      body { background-attachment: scroll; }
+    }
+  </style>
+</head>
+<body class="text-text min-h-screen">
+  <aside class="h-screen w-64 fixed left-0 top-0 bg-surface/95 backdrop-blur-sm flex flex-col gap-2 pt-20 shadow-[40px_0_40px_-20px_rgba(13,71,161,0.15)] z-50">
+    <div class="px-6 mb-10">
+      <h1 class="text-primary font-headline text-2xl font-bold tracking-tighter">SmartPark</h1>
+      <p class="text-slate-400 text-xs font-medium uppercase tracking-widest mt-1">IoT Controller</p>
+    </div>
+    <nav class="flex flex-col gap-1">
+      <a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:bg-surface-2 hover:text-white transition-all" href="parking-slots.html">
+        <span class="material-symbols-outlined">local_parking</span>
+        <span class="font-medium">Parking Slots</span>
+      </a>
+      <a class="flex items-center gap-3 px-6 py-3 text-primary bg-background border-l-4 border-primary" href="map-view.html">
+        <span class="material-symbols-outlined">map</span>
+        <span class="font-medium">Map View</span>
+      </a>
+      <div class="mt-auto pb-8">
+        <a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:bg-red-500/10 hover:text-red-300 transition-all" href="index.html">
+          <span class="material-symbols-outlined">logout</span>
+          <span class="font-medium">Logout</span>
+        </a>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="ml-64 p-8">
+    <header class="flex flex-wrap gap-4 items-end justify-between mb-8">
+      <div>
+        <h2 class="text-3xl font-headline font-bold">Parking Map View</h2>
+        <p class="text-muted text-sm mt-1">All parking places and booking status in one view</p>
+      </div>
+      <div class="bg-surface/90 border border-white/10 rounded-xl px-4 py-3">
+        <p class="text-xs text-muted uppercase tracking-widest">Total Slots</p>
+        <p class="text-3xl font-headline font-bold" id="totalSlotsValue">50</p>
+      </div>
+    </header>
+
+    <section class="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-6">
+      <div class="bg-surface/90 rounded-xl border border-white/10 p-4">
+        <p class="text-xs text-muted uppercase tracking-widest">Available</p>
+        <p class="text-2xl font-bold text-available" id="availableCount">0</p>
+      </div>
+      <div class="bg-surface/90 rounded-xl border border-white/10 p-4">
+        <p class="text-xs text-muted uppercase tracking-widest">Occupied</p>
+        <p class="text-2xl font-bold text-occupied" id="occupiedCount">0</p>
+      </div>
+      <div class="bg-surface/90 rounded-xl border border-white/10 p-4">
+        <p class="text-xs text-muted uppercase tracking-widest">Reserved</p>
+        <p class="text-2xl font-bold text-reserved" id="reservedCount">0</p>
+      </div>
+      <div class="bg-surface/90 rounded-xl border border-white/10 p-4">
+        <p class="text-xs text-muted uppercase tracking-widest">Booked Slots</p>
+        <p class="text-2xl font-bold text-primary" id="bookedCount">0</p>
+      </div>
+    </section>
+
+    <section class="bg-surface/85 border border-white/10 rounded-2xl p-5">
+      <div class="flex flex-wrap gap-3 mb-5" id="filters">
+        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-primary text-white" data-filter="All" type="button">All</button>
+        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-surface-2 text-text" data-filter="Available" type="button">Available</button>
+        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-surface-2 text-text" data-filter="Occupied" type="button">Occupied</button>
+        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-surface-2 text-text" data-filter="Reserved" type="button">Reserved</button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3" id="slotMapGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOTAL_SLOTS = 50;
+    const STORAGE_KEY = "smartpark.slots.v1";
+    let slots = [];
+
+    function normalizeSlotId(slotId) {
+      return String(slotId || "").trim().toUpperCase();
+    }
+
+    function compareSlotIds(a, b) {
+      return Number(a.replace("P", "")) - Number(b.replace("P", ""));
+    }
+
+    function getDefaultSlots() {
+      return Array.from({ length: TOTAL_SLOTS }, (_, index) => {
+        const n = index + 1;
+        return {
+          slotId: "P" + String(n).padStart(2, "0"),
+          status: "Available",
+          metaInfo: "SN-" + String(500 + n),
+          duration: "",
+          expectedTime: "",
+          endsAt: "",
+          remainingSeconds: 0
+        };
+      });
+    }
+
+    function getBookingText(slot) {
+      if (slot.status === "Available") {
+        return "Available now";
+      }
+
+      if (slot.status === "Occupied") {
+        const remaining = Math.max(0, Number(slot.remainingSeconds || 0));
+        return "Booked | Remaining " + String(Math.floor(remaining / 60)).padStart(2, "0") + ":" + String(remaining % 60).padStart(2, "0");
+      }
+
+      return "Reserved slot";
+    }
+
+    function getExpectedText(slot) {
+      if (slot.status === "Occupied") {
+        return slot.expectedTime ? "Expected: " + slot.expectedTime : "Expected: --";
+      }
+
+      if (slot.status === "Reserved") {
+        return slot.expectedTime ? "Expected: " + slot.expectedTime : "Reserved";
+      }
+
+      return "Sensor: " + (slot.metaInfo || "N/A");
+    }
+
+    function loadSlots() {
+      let loaded = [];
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            loaded = parsed.map((slot) => ({
+              slotId: normalizeSlotId(slot.slotId),
+              status: slot.status || "Available",
+              metaInfo: slot.metaInfo || "N/A",
+              duration: slot.duration || "",
+              expectedTime: slot.expectedTime || "",
+              endsAt: slot.endsAt || "",
+              remainingSeconds: Number(slot.remainingSeconds || 0)
+            }));
+          }
+        }
+      } catch (error) {
+        loaded = [];
+      }
+
+      const slotMap = new Map();
+      getDefaultSlots().forEach((slot) => slotMap.set(slot.slotId, slot));
+      loaded.forEach((slot) => {
+        if (slotMap.has(slot.slotId)) {
+          slotMap.set(slot.slotId, { ...slotMap.get(slot.slotId), ...slot });
+        }
+      });
+
+      slots = Array.from(slotMap.values()).sort((a, b) => compareSlotIds(a.slotId, b.slotId));
+    }
+
+    const statusClassMap = {
+      Available: "border-available/40 bg-available/10",
+      Occupied: "border-occupied/40 bg-occupied/10",
+      Reserved: "border-reserved/40 bg-reserved/10"
+    };
+
+    const statusDotMap = {
+      Available: "bg-available",
+      Occupied: "bg-occupied",
+      Reserved: "bg-reserved"
+    };
+
+    const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+    const slotMapGrid = document.getElementById("slotMapGrid");
+
+    function updateCounts() {
+      const available = slots.filter((slot) => slot.status === "Available").length;
+      const occupied = slots.filter((slot) => slot.status === "Occupied").length;
+      const reserved = slots.filter((slot) => slot.status === "Reserved").length;
+
+      document.getElementById("totalSlotsValue").textContent = String(TOTAL_SLOTS);
+      document.getElementById("availableCount").textContent = String(available);
+      document.getElementById("occupiedCount").textContent = String(occupied);
+      document.getElementById("reservedCount").textContent = String(reserved);
+      document.getElementById("bookedCount").textContent = String(occupied + reserved);
+    }
+
+    function renderSlots(filter = "All") {
+      const visible = slots.filter((slot) => filter === "All" || slot.status === filter);
+
+      slotMapGrid.innerHTML = visible.map((slot) => {
+        const statusClass = statusClassMap[slot.status] || statusClassMap.Available;
+        const statusDot = statusDotMap[slot.status] || statusDotMap.Available;
+
+        return [
+          '<article class="rounded-xl border p-3 transition-all hover:-translate-y-[1px] ' + statusClass + '">',
+          '<div class="flex items-start justify-between mb-2">',
+          '<h3 class="font-headline font-bold text-lg">' + slot.slotId + '</h3>',
+          '<span class="inline-flex items-center gap-1 text-xs text-muted">',
+          '<span class="w-2 h-2 rounded-full ' + statusDot + '"></span>' + slot.status,
+          '</span>',
+          '</div>',
+          '<p class="text-xs text-text/90 mb-1">' + getBookingText(slot) + '</p>',
+          '<p class="text-[11px] text-muted">' + getExpectedText(slot) + '</p>',
+          '</article>'
+        ].join("");
+      }).join("");
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter || "All";
+        filterButtons.forEach((btn) => {
+          const active = btn === button;
+          btn.classList.toggle("bg-primary", active);
+          btn.classList.toggle("text-white", active);
+          btn.classList.toggle("bg-surface-2", !active);
+          btn.classList.toggle("text-text", !active);
+        });
+        renderSlots(filter);
+      });
+    });
+
+    loadSlots();
+    updateCounts();
+    renderSlots("All");
+
+    window.addEventListener("storage", (event) => {
+      if (event.key !== STORAGE_KEY) {
+        return;
+      }
+
+      const activeFilter = document.querySelector(".filter-btn.bg-primary")?.dataset.filter || "All";
+      loadSlots();
+      updateCounts();
+      renderSlots(activeFilter);
+    });
+  </script>
+</body>
+</html>

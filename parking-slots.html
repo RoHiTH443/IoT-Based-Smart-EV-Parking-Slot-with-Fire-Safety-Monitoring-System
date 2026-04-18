@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartPark | Parking Slots</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#353940",
+                    "on-tertiary-fixed-variant": "#930015",
+                    "on-tertiary": "#68000c",
+                    "on-background": "#dfe2eb",
+                    "on-surface": "#dfe2eb",
+                    "surface-dim": "#10141a",
+                    "primary": "#b0c6ff",
+                    "surface-container-lowest": "#0a0e14",
+                    "primary-container": "#0047a5",
+                    "tertiary-container": "#9c0017",
+                    "surface-container-highest": "#31353c",
+                    "background": "#10141a",
+                    "outline": "#8d909d",
+                    "error": "#ffb4ab",
+                    "inverse-surface": "#dfe2eb",
+                    "secondary-fixed": "#62ff96",
+                    "on-surface-variant": "#c3c6d4",
+                    "surface": "#10141a",
+                    "on-primary-fixed-variant": "#00429b",
+                    "on-primary": "#002d6e",
+                    "on-primary-container": "#a0bbff",
+                    "on-secondary": "#003918",
+                    "on-secondary-container": "#00622e",
+                    "on-tertiary-fixed": "#410004",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#ffb3ae",
+                    "surface-container": "#1c2026",
+                    "primary-fixed-dim": "#b0c6ff",
+                    "secondary": "#7dffa2",
+                    "surface-container-high": "#262a31",
+                    "surface-tint": "#b0c6ff",
+                    "tertiary": "#ffb3ae",
+                    "surface-variant": "#31353c",
+                    "outline-variant": "#434652",
+                    "inverse-on-surface": "#2d3137",
+                    "on-secondary-fixed-variant": "#005226",
+                    "primary-fixed": "#d9e2ff",
+                    "on-secondary-fixed": "#00210b",
+                    "on-error": "#690005",
+                    "inverse-primary": "#0058ca",
+                    "on-tertiary-container": "#ffa49e",
+                    "on-primary-fixed": "#001945",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#181c22",
+                    "tertiary-fixed": "#ffdad7",
+                    "secondary-container": "#05e777",
+                    "secondary-fixed-dim": "#00e475"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-image:
+        linear-gradient(rgba(16, 20, 26, 0.55), rgba(16, 20, 26, 0.68)),
+        url('https://images.unsplash.com/photo-1658863567312-fcaf9a15bc6f?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-color: #10141a;
+      min-height: 100vh;
+    }
+    @media (max-width: 1024px) {
+      body {
+        background-attachment: scroll;
+      }
+    }
+        .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(49, 53, 60, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="text-on-surface min-h-screen selection:bg-primary selection:text-on-primary">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#1c2026] flex flex-col gap-2 pt-20 shadow-[40px_0_40px_-20px_rgba(176,198,255,0.06)] z-50">
+<div class="px-6 mb-10">
+<h1 class="text-[#0D47A1] font-headline text-2xl font-bold tracking-tighter">SmartPark</h1>
+<p class="text-slate-400 text-xs font-medium uppercase tracking-widest mt-1">IoT Controller</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-6 py-3 text-[#0D47A1] bg-[#10141a] border-l-4 border-[#0D47A1]" href="parking-slots.html">
+<span class="material-symbols-outlined" data-icon="local_parking">local_parking</span>
+<span class="font-medium">Parking Slots</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:bg-[#31353c] hover:text-white transition-all" href="map-view.html">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-medium">Map View</span>
+</a>
+<div class="mt-auto pb-8">
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 hover:bg-error/10 hover:text-error transition-all" href="index.html">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-medium">Logout</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 p-8">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center mb-10">
+<div>
+<h2 class="text-3xl font-headline font-bold text-on-surface">Parking Management</h2>
+<p class="text-on-surface-variant text-sm mt-1">Real-time IoT occupancy monitoring for Zone A</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="bg-surface-container-lowest px-4 py-2 rounded-xl flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-xl" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" id="slotSearchInput" placeholder="Search Slot ID..." type="text"/>
+</div>
+<div class="relative">
+<button class="bg-surface-container-high p-2 rounded-xl hover:bg-surface-bright transition-colors relative" id="notificationsBtn" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-error text-on-error text-[10px] font-bold hidden items-center justify-center" id="notificationsBadge">0</span>
+</button>
+<div class="hidden absolute right-0 mt-2 w-80 max-h-80 overflow-auto rounded-xl border border-outline-variant/20 bg-surface-container shadow-2xl z-50" id="notificationsPanel">
+<div class="px-4 py-3 border-b border-outline-variant/10 flex items-center justify-between">
+<span class="text-sm font-bold text-on-surface">Notifications</span>
+<button class="text-xs text-primary hover:underline" id="clearNotificationsBtn" type="button">Clear</button>
+</div>
+<div class="p-2" id="notificationsList">
+<p class="px-3 py-2 text-xs text-on-surface-variant">No notifications yet.</p>
+</div>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-outline-variant/20">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Close up portrait of a professional male tech administrator in a modern office setting with soft cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRXxXfuKRE_yJx9gA1E1tlOGlk-wfa2u_9bdgcS-wDlnp1CyolUUzPzIPIFahHTFn9BE4r_4ZpL4x9qewMLiUT7mQhIlHfuSZWaHNEE-TbgkcCWEJX6D4-iv_j1lZezh1WxkIgt3bIl8RWDPrTkJDGCTiTncDLixTvpaU6wL_IJU-r_hjtPCahC8sgPdAC6PpYhwpZx0xipUj1iv1K4Plz9LczcxnrVsoNH_y3sihjyRnWjjNkH1PbZ0SqebUAPDwjWRz-6iFkCik"/>
+</div>
+</div>
+</header>
+<!-- Stats & Filters Bento -->
+<section class="grid grid-cols-12 gap-6 mb-12">
+<!-- Filter Bar -->
+<div class="col-span-12 bg-surface-container rounded-xl p-6 flex items-center justify-between">
+<div class="flex gap-4">
+<button class="slot-filter-btn px-5 py-2 rounded-lg bg-primary text-on-primary text-sm font-semibold transition-transform active:scale-95" data-filter="All" id="allSlotsFilter" type="button">All Slots (48)</button>
+<button class="slot-filter-btn px-5 py-2 rounded-lg bg-surface-container-high text-on-surface-variant text-sm font-medium hover:text-secondary transition-colors" data-filter="Available" type="button">Available</button>
+<button class="slot-filter-btn px-5 py-2 rounded-lg bg-surface-container-high text-on-surface-variant text-sm font-medium hover:text-error transition-colors" data-filter="Occupied" type="button">Occupied</button>
+<button class="slot-filter-btn px-5 py-2 rounded-lg bg-surface-container-high text-on-surface-variant text-sm font-medium hover:text-tertiary transition-colors" data-filter="Reserved" type="button">Reserved</button>
+</div>
+<!-- <div class="flex items-center gap-2 text-on-surface-variant bg-surface-container-lowest px-3 py-1.5 rounded-lg border border-outline-variant/10">
+<span class="material-symbols-outlined text-lg" data-icon="filter_list">filter_list</span>
+<span class="text-xs font-bold uppercase tracking-tighter">Floor 01</span>
+</div> -->
+</div>
+</section>
+<!-- Main Slot Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-6" id="slotGrid">
+<!-- Slot Card: Available -->
+<div class="group slot-card bg-surface-container rounded-xl p-5 hover:bg-surface-container-high transition-all cursor-pointer relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="text-2xl font-headline font-bold text-on-surface-variant">P01</span>
+<div class="bg-secondary/10 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Available</div>
+</div>
+<div class="w-full h-12 bg-surface-container-lowest rounded-lg border border-secondary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary/30 text-3xl" data-icon="directions_car">directions_car</span>
+</div>
+<div class="mt-4 flex justify-between items-end">
+<div class="text-xs text-on-surface-variant">Sensor ID: <span class="text-on-surface font-mono">SN-441</span></div>
+<button class="slot-details-btn text-primary hover:underline text-xs font-bold" type="button">Details</button>
+</div>
+</div>
+<!-- Slot Card: Occupied -->
+<div class="group slot-card bg-surface-container rounded-xl p-5 hover:bg-surface-container-high transition-all cursor-pointer relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="text-2xl font-headline font-bold text-on-surface-variant">P02</span>
+<div class="bg-error/10 text-error px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Occupied</div>
+</div>
+<div class="w-full h-12 bg-surface-container-lowest rounded-lg border border-error/20 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-error text-3xl drop-shadow-[0_0_8px_rgba(255,180,171,0.4)]" data-icon="directions_car">directions_car</span>
+</div>
+<div class="mt-4 flex justify-between items-end">
+<div class="text-xs text-on-surface-variant">Duration: <span class="text-on-surface font-mono">02:45h</span></div>
+<button class="slot-details-btn text-primary hover:underline text-xs font-bold" type="button">Details</button>
+</div>
+</div>
+<!-- Slot Card: Reserved -->
+<div class="group slot-card bg-surface-container rounded-xl p-5 hover:bg-surface-container-high transition-all cursor-pointer relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="text-2xl font-headline font-bold text-on-surface-variant">P03</span>
+<div class="bg-tertiary/10 text-tertiary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Reserved</div>
+</div>
+<div class="w-full h-12 bg-surface-container-lowest rounded-lg border border-tertiary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary/50 text-3xl" data-icon="event_seat">event_seat</span>
+</div>
+<div class="mt-4 flex justify-between items-end">
+<div class="text-xs text-on-surface-variant">Expected: <span class="text-on-surface font-mono">14:30</span></div>
+<button class="slot-details-btn text-primary hover:underline text-xs font-bold" type="button">Details</button>
+</div>
+</div>
+<!-- Slot Card: Occupied (Repeated for Grid Visual) -->
+<div class="group slot-card bg-surface-container rounded-xl p-5 hover:bg-surface-container-high transition-all cursor-pointer relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="text-2xl font-headline font-bold text-on-surface-variant">P04</span>
+<div class="bg-error/10 text-error px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Occupied</div>
+</div>
+<div class="w-full h-12 bg-surface-container-lowest rounded-lg border border-error/20 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-error text-3xl drop-shadow-[0_0_8px_rgba(255,180,171,0.4)]" data-icon="directions_car">directions_car</span>
+</div>
+<div class="mt-4 flex justify-between items-end">
+<div class="text-xs text-on-surface-variant">Duration: <span class="text-on-surface font-mono">00:12h</span></div>
+<button class="slot-details-btn text-primary hover:underline text-xs font-bold" type="button">Details</button>
+</div>
+</div>
+<!-- Slot Card: Available -->
+<div class="group slot-card bg-surface-container rounded-xl p-5 hover:bg-surface-container-high transition-all cursor-pointer relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="text-2xl font-headline font-bold text-on-surface-variant">P05</span>
+<div class="bg-secondary/10 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Available</div>
+</div>
+<div class="w-full h-12 bg-surface-container-lowest rounded-lg border border-secondary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary/30 text-3xl" data-icon="directions_car">directions_car</span>
+</div>
+<div class="mt-4 flex justify-between items-end">
+<div class="text-xs text-on-surface-variant">Sensor ID: <span class="text-on-surface font-mono">SN-445</span></div>
+<button class="slot-details-btn text-primary hover:underline text-xs font-bold" type="button">Details</button>
+</div>
+</div>
+<!-- Slot Card: Reserved -->
+<div class="group slot-card bg-surface-container rounded-xl p-5 hover:bg-surface-container-high transition-all cursor-pointer relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="text-2xl font-headline font-bold text-on-surface-variant">P06</span>
+<div class="bg-tertiary/10 text-tertiary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Reserved</div>
+</div>
+<div class="w-full h-12 bg-surface-container-lowest rounded-lg border border-tertiary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary/50 text-3xl" data-icon="event_seat">event_seat</span>
+</div>
+<div class="mt-4 flex justify-between items-end">
+<div class="text-xs text-on-surface-variant">Expected: <span class="text-on-surface font-mono">15:00</span></div>
+<button class="slot-details-btn text-primary hover:underline text-xs font-bold" type="button">Details</button>
+</div>
+</div>
+<!-- Duplicate slots for visual density -->
+<div class="group slot-card bg-surface-container rounded-xl p-5 hover:bg-surface-container-high transition-all cursor-pointer relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="text-2xl font-headline font-bold text-on-surface-variant">P07</span>
+<div class="bg-secondary/10 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Available</div>
+</div>
+<div class="w-full h-12 bg-surface-container-lowest rounded-lg border border-secondary/20 flex items-center justify-center"><span class="material-symbols-outlined text-secondary/30 text-3xl" data-icon="directions_car">directions_car</span></div>
+<div class="mt-4 flex justify-between items-end"><div class="text-xs text-on-surface-variant">Sensor ID: <span class="text-on-surface font-mono">SN-447</span></div><button class="slot-details-btn text-primary hover:underline text-xs font-bold" type="button">Details</button></div>
+</div>
+<div class="group slot-card bg-surface-container rounded-xl p-5 hover:bg-surface-container-high transition-all cursor-pointer relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="text-2xl font-headline font-bold text-on-surface-variant">P08</span>
+<div class="bg-error/10 text-error px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Occupied</div>
+</div>
+<div class="w-full h-12 bg-surface-container-lowest rounded-lg border border-error/20 flex items-center justify-center"><span class="material-symbols-outlined text-error text-3xl" data-icon="directions_car">directions_car</span></div>
+<div class="mt-4 flex justify-between items-end"><div class="text-xs text-on-surface-variant">Duration: <span class="text-on-surface font-mono">01:20h</span></div><button class="slot-details-btn text-primary hover:underline text-xs font-bold" type="button">Details</button></div>
+</div>
+<div class="group slot-card bg-surface-container rounded-xl p-5 hover:bg-surface-container-high transition-all cursor-pointer relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="text-2xl font-headline font-bold text-on-surface-variant">P09</span>
+<div class="bg-secondary/10 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Available</div>
+</div>
+<div class="w-full h-12 bg-surface-container-lowest rounded-lg border border-secondary/20 flex items-center justify-center"><span class="material-symbols-outlined text-secondary/30 text-3xl" data-icon="directions_car">directions_car</span></div>
+<div class="mt-4 flex justify-between items-end"><div class="text-xs text-on-surface-variant">Sensor ID: <span class="text-on-surface font-mono">SN-449</span></div><button class="slot-details-btn text-primary hover:underline text-xs font-bold" type="button">Details</button></div>
+</div>
+<div class="group slot-card bg-surface-container rounded-xl p-5 hover:bg-surface-container-high transition-all cursor-pointer relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="text-2xl font-headline font-bold text-on-surface-variant">P10</span>
+<div class="bg-secondary/10 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Available</div>
+</div>
+<div class="w-full h-12 bg-surface-container-lowest rounded-lg border border-secondary/20 flex items-center justify-center"><span class="material-symbols-outlined text-secondary/30 text-3xl" data-icon="directions_car">directions_car</span></div>
+<div class="mt-4 flex justify-between items-end"><div class="text-xs text-on-surface-variant">Sensor ID: <span class="text-on-surface font-mono">SN-450</span></div><button class="slot-details-btn text-primary hover:underline text-xs font-bold" type="button">Details</button></div>
+</div>
+<div class="group slot-card bg-surface-container rounded-xl p-5 hover:bg-surface-container-high transition-all cursor-pointer relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="text-2xl font-headline font-bold text-on-surface-variant">P11</span>
+<div class="bg-secondary/10 text-secondary px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Available</div>
+</div>
+<div class="w-full h-12 bg-surface-container-lowest rounded-lg border border-secondary/20 flex items-center justify-center"><span class="material-symbols-outlined text-secondary/30 text-3xl" data-icon="directions_car">directions_car</span></div>
+<div class="mt-4 flex justify-between items-end"><div class="text-xs text-on-surface-variant">Sensor ID: <span class="text-on-surface font-mono">SN-451</span></div><button class="slot-details-btn text-primary hover:underline text-xs font-bold" type="button">Details</button></div>
+</div>
+<div class="group slot-card bg-surface-container rounded-xl p-5 hover:bg-surface-container-high transition-all cursor-pointer relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<span class="text-2xl font-headline font-bold text-on-surface-variant">P12</span>
+<div class="bg-error/10 text-error px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Occupied</div>
+</div>
+<div class="w-full h-12 bg-surface-container-lowest rounded-lg border border-error/20 flex items-center justify-center"><span class="material-symbols-outlined text-error text-3xl" data-icon="directions_car">directions_car</span></div>
+<div class="mt-4 flex justify-between items-end"><div class="text-xs text-on-surface-variant">Duration: <span class="text-on-surface font-mono">04:15h</span></div><button class="slot-details-btn text-primary hover:underline text-xs font-bold" type="button">Details</button></div>
+</div>
+</div>
+</main>
+<!-- Detail Sidebar (Fixed Overlay) -->
+<div class="fixed right-0 top-0 h-screen w-[400px] glass-panel border-l border-outline-variant/10 shadow-2xl z-[60] translate-x-full pointer-events-none transition-transform duration-500" id="slotDetailsPanel">
+<div class="p-8 h-full flex flex-col">
+<div class="flex justify-between items-center mb-10">
+<h3 class="text-2xl font-headline font-bold text-on-surface">Slot Details</h3>
+<button class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-surface-bright text-on-surface-variant" id="closeDetailsPanel" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex items-center gap-6 mb-12">
+<div class="w-24 h-24 rounded-3xl bg-surface-container-highest flex items-center justify-center border-2 border-error/40 relative">
+<span class="text-4xl font-headline font-bold text-on-surface" id="detailSlotId">P02</span>
+<span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-error flex items-center justify-center shadow-[0_0_15px_rgba(255,180,171,0.6)]">
+<span class="material-symbols-outlined text-xs text-on-error" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+</span>
+</div>
+<div>
+<div class="text-on-surface-variant text-sm font-medium uppercase tracking-widest mb-1">Status</div>
+<div class="text-error font-headline font-bold text-xl flex items-center gap-2" id="detailStatusText">
+                        Occupied
+                        <span class="w-2 h-2 rounded-full bg-error" id="detailStatusDot"></span>
+</div>
+</div>
+</div>
+<div class="space-y-6 flex-grow">
+<div class="bg-surface-container-lowest p-5 rounded-2xl">
+<div class="flex justify-between mb-4">
+<span class="text-on-surface-variant text-sm">Vehicle Type</span>
+<span class="text-on-surface font-medium" id="detailVehicleType">SUV (Tesla Model Y)</span>
+</div>
+<div class="flex justify-between mb-4">
+<span class="text-on-surface-variant text-sm">License Plate</span>
+<span class="text-on-surface font-mono font-bold" id="detailLicensePlate">ABC-7742</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant text-sm" id="detailMetaLabel">Session Start</span>
+<span class="text-on-surface font-medium" id="detailMetaValue">10:15 AM</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-2xl relative overflow-hidden">
+<div class="relative z-10">
+<div class="text-on-surface-variant text-sm mb-3">Estimated Vacancy</div>
+<div class="text-3xl font-headline font-bold text-primary">12:45 PM</div>
+<div class="text-xs text-on-surface-variant mt-2">Predicted via SmartAI Traffic Model</div>
+</div>
+<span class="material-symbols-outlined absolute right-2 bottom-2 text-6xl text-primary/10" data-icon="schedule">schedule</span>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-2xl">
+<div class="text-on-surface-variant text-sm mb-4">Sensor Performance</div>
+<div class="w-full bg-surface-variant h-2 rounded-full overflow-hidden mb-2">
+<div class="bg-secondary h-full w-[98%]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">
+<span>Reliability: 98.4%</span>
+<span>Active</span>
+</div>
+</div>
+</div>
+<div class="mt-auto grid grid-cols-2 gap-4">
+<button class="py-4 rounded-xl border border-outline-variant/20 text-on-surface font-bold text-sm hover:bg-surface-container-highest transition-colors">
+                    Report Issue
+                </button>
+<button class="py-4 rounded-xl bg-primary text-on-primary font-bold text-sm hover:shadow-[0_0_20px_rgba(176,198,255,0.3)] transition-all" id="changeStatusFromDetails" type="button">
+          Change Status
+                </button>
+</div>
+</div>
+</div>
+<!-- Add/Update Slot Modal -->
+<div class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/60 p-4" id="addSlotModal">
+<div class="w-full max-w-md rounded-2xl border border-outline-variant/20 bg-surface-container p-6 shadow-2xl">
+<div class="mb-6 flex items-start justify-between">
+<div>
+<h4 class="font-headline text-2xl font-bold text-on-surface">Book Slot</h4>
+<p class="mt-1 text-sm text-on-surface-variant">Touch a slot card to update booking status and duration.</p>
+</div>
+<button class="rounded-full bg-surface-container-highest p-2 text-on-surface-variant hover:bg-surface-bright" id="closeAddSlotModal" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<form class="space-y-4" id="slotForm">
+<div>
+<label class="mb-1 block text-xs font-bold uppercase tracking-widest text-on-surface-variant" for="slotIdInput">Slot ID</label>
+<input class="w-full rounded-xl border border-outline-variant/20 bg-surface-container-lowest px-4 py-3 text-on-surface focus:border-primary focus:ring-primary/40 opacity-70 cursor-not-allowed" id="slotIdInput" placeholder="P13" readonly required type="text"/>
+</div>
+<div>
+<label class="mb-1 block text-xs font-bold uppercase tracking-widest text-on-surface-variant" for="slotStatusInput">Booking Status</label>
+<select class="w-full rounded-xl border border-outline-variant/20 bg-surface-container-lowest px-4 py-3 text-on-surface focus:border-primary focus:ring-primary/40" id="slotStatusInput">
+<option value="Available">Available</option>
+<option value="Occupied">Occupied</option>
+<option value="Reserved">Reserved</option>
+</select>
+</div>
+<div>
+<label class="mb-1 block text-xs font-bold uppercase tracking-widest text-on-surface-variant" for="slotMetaInput">Meta Info</label>
+<input class="w-full rounded-xl border border-outline-variant/20 bg-surface-container-lowest px-4 py-3 text-on-surface focus:border-primary focus:ring-primary/40" id="slotMetaInput" placeholder="Sensor ID: SN-500" type="text"/>
+</div>
+<div>
+<label class="mb-1 block text-xs font-bold uppercase tracking-widest text-on-surface-variant" for="slotDurationInput">Duration (HH:MM)</label>
+<input class="w-full rounded-xl border border-outline-variant/20 bg-surface-container-lowest px-4 py-3 text-on-surface focus:border-primary focus:ring-primary/40" id="slotDurationInput" placeholder="00:20" type="text"/>
+</div>
+<button class="w-full rounded-xl bg-primary py-3 font-bold text-on-primary transition-all hover:brightness-110" type="submit">Book Slot</button>
+</form>
+</div>
+</div>
+<script>
+  const slotGrid = document.getElementById("slotGrid");
+  const filterButtons = Array.from(document.querySelectorAll(".slot-filter-btn"));
+  const allSlotsFilter = document.getElementById("allSlotsFilter");
+  const detailsPanel = document.getElementById("slotDetailsPanel");
+  const closeDetailsPanel = document.getElementById("closeDetailsPanel");
+  const detailSlotId = document.getElementById("detailSlotId");
+  const detailStatusText = document.getElementById("detailStatusText");
+  const detailStatusDot = document.getElementById("detailStatusDot");
+  const detailVehicleType = document.getElementById("detailVehicleType");
+  const detailLicensePlate = document.getElementById("detailLicensePlate");
+  const detailMetaLabel = document.getElementById("detailMetaLabel");
+  const detailMetaValue = document.getElementById("detailMetaValue");
+  const addSlotModal = document.getElementById("addSlotModal");
+  const closeAddSlotModal = document.getElementById("closeAddSlotModal");
+  const changeStatusFromDetails = document.getElementById("changeStatusFromDetails");
+  const slotForm = document.getElementById("slotForm");
+  const slotIdInput = document.getElementById("slotIdInput");
+  const slotStatusInput = document.getElementById("slotStatusInput");
+  const slotMetaInput = document.getElementById("slotMetaInput");
+  const slotDurationInput = document.getElementById("slotDurationInput");
+  const slotSearchInput = document.getElementById("slotSearchInput");
+  const notificationsBtn = document.getElementById("notificationsBtn");
+  const notificationsBadge = document.getElementById("notificationsBadge");
+  const notificationsPanel = document.getElementById("notificationsPanel");
+  const notificationsList = document.getElementById("notificationsList");
+  const clearNotificationsBtn = document.getElementById("clearNotificationsBtn");
+  const TOTAL_SLOTS = 50;
+  const STORAGE_KEY = "smartpark.slots.v1";
+  let toastHideTimeout = null;
+  let countdownTimer = null;
+  let selectedSlotCard = null;
+  let activeFilter = "All";
+  let slotSearchQuery = "";
+  let notifications = [];
+
+  const statusStyles = {
+    Available: {
+      badge: "bg-secondary/10 text-secondary",
+      border: "border-secondary/20",
+      icon: "text-secondary/30",
+      detailText: "text-secondary",
+      dot: "bg-secondary"
+    },
+    Occupied: {
+      badge: "bg-error/10 text-error",
+      border: "border-error/20",
+      icon: "text-error",
+      detailText: "text-error",
+      dot: "bg-error"
+    },
+    Reserved: {
+      badge: "bg-tertiary/10 text-tertiary",
+      border: "border-tertiary/20",
+      icon: "text-tertiary/50",
+      detailText: "text-tertiary",
+      dot: "bg-tertiary"
+    }
+  };
+
+  function openDetails(card) {
+    selectedSlotCard = card;
+    const slotId = card.querySelector(".text-2xl")?.textContent.trim() || "-";
+    const status = getCardStatus(card);
+    const metaInfo = card.dataset.metaInfo || "N/A";
+    const duration = card.dataset.duration || "00:00";
+    const expectedTime = card.dataset.expectedTime || "N/A";
+    const remainingSeconds = Number(card.dataset.remainingSeconds || "0");
+
+    const style = statusStyles[status] || statusStyles.Available;
+    detailSlotId.textContent = slotId;
+    detailStatusText.classList.remove("text-secondary", "text-error", "text-tertiary");
+    detailStatusText.classList.add(style.detailText);
+    detailStatusText.childNodes[0].nodeValue = status + "\n                        ";
+    detailStatusDot.classList.remove("bg-secondary", "bg-error", "bg-tertiary");
+    detailStatusDot.classList.add(style.dot);
+
+    if (status === "Occupied") {
+      detailVehicleType.textContent = "SUV (Tesla Model Y)";
+      detailLicensePlate.textContent = "ABC-7742";
+    } else if (status === "Reserved") {
+      detailVehicleType.textContent = "Reserved Booking";
+      detailLicensePlate.textContent = "Pending Assignment";
+    } else {
+      detailVehicleType.textContent = "No Vehicle";
+      detailLicensePlate.textContent = "N/A";
+    }
+
+    if (status === "Occupied") {
+      detailMetaLabel.textContent = "Duration";
+      detailMetaValue.textContent = formatSecondsAsDuration(remainingSeconds) + " left (Set: " + duration + "h, Expected: " + expectedTime + ")";
+    } else if (status === "Reserved") {
+      detailMetaLabel.textContent = "Expected";
+      detailMetaValue.textContent = expectedTime;
+    } else {
+      detailMetaLabel.textContent = "Sensor ID";
+      detailMetaValue.textContent = metaInfo;
+    }
+
+    detailsPanel.classList.remove("translate-x-full", "pointer-events-none");
+    detailsPanel.classList.add("translate-x-0");
+  }
+
+  function closeDetails() {
+    detailsPanel.classList.remove("translate-x-0");
+    detailsPanel.classList.add("translate-x-full", "pointer-events-none");
+  }
+
+  function normalizeDuration(duration) {
+    const input = (duration || "").trim();
+    if (!input) {
+      return "";
+    }
+
+    const match = input.match(/^(\d{1,2}):(\d{2})$/);
+    if (!match) {
+      return "";
+    }
+
+    return match[1].padStart(2, "0") + ":" + match[2];
+  }
+
+  function parseDurationToSeconds(duration) {
+    const normalized = normalizeDuration(duration);
+    if (!normalized) {
+      return 0;
+    }
+
+    const parts = normalized.split(":").map((value) => Number(value));
+    const hours = parts[0] || 0;
+    const minutes = parts[1] || 0;
+    return (hours * 60 * 60) + (minutes * 60);
+  }
+
+  function formatSecondsAsDuration(totalSeconds) {
+    const safe = Math.max(0, Number(totalSeconds) || 0);
+    const hours = Math.floor(safe / 3600);
+    const minutes = Math.floor((safe % 3600) / 60);
+    const seconds = safe % 60;
+    return String(hours).padStart(2, "0") + ":" + String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+  }
+
+  function deriveExpectedTime(durationSeconds, expectedTime) {
+    if ((expectedTime || "").trim()) {
+      return expectedTime.trim();
+    }
+
+    if (!durationSeconds) {
+      return "N/A";
+    }
+
+    return new Date(Date.now() + (durationSeconds * 1000)).toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+
+  function renderOccupiedMeta(card, remainingSeconds, expectedTime) {
+    const metaContainer = card.querySelector(".text-xs.text-on-surface-variant");
+    if (!metaContainer) {
+      return;
+    }
+
+    metaContainer.innerHTML = "Remaining: <span class=\"text-on-surface font-mono\">" + formatSecondsAsDuration(remainingSeconds) + "</span> | Expected: <span class=\"text-on-surface font-mono\">" + expectedTime + "</span>";
+  }
+
+  function updateCardStatus(card, status, metaInfo, duration, expectedTime) {
+    const style = statusStyles[status] || statusStyles.Available;
+    const badge = card.querySelector(".slot-badge") || card.querySelector("div[class*='bg-secondary/10'], div[class*='bg-error/10'], div[class*='bg-tertiary/10']");
+    const iconWrap = card.querySelector(".slot-icon-wrap") || card.querySelector(".w-full.h-12");
+    const icon = iconWrap.querySelector(".material-symbols-outlined");
+    const metaContainer = card.querySelector(".text-xs.text-on-surface-variant");
+    const normalizedDuration = normalizeDuration(duration) || "00:00";
+    const durationSeconds = parseDurationToSeconds(normalizedDuration);
+    const normalizedExpected = deriveExpectedTime(durationSeconds, expectedTime);
+    const normalizedMeta = (metaInfo || "").trim() || "N/A";
+
+    if (badge) {
+      badge.classList.remove("bg-secondary/10", "text-secondary", "bg-error/10", "text-error", "bg-tertiary/10", "text-tertiary");
+      style.badge.split(" ").forEach((cls) => badge.classList.add(cls));
+      badge.textContent = status;
+    }
+
+    iconWrap.classList.remove("border-secondary/20", "border-error/20", "border-tertiary/20");
+    style.border.split(" ").forEach((cls) => iconWrap.classList.add(cls));
+
+    icon.classList.remove("text-secondary/30", "text-error", "text-tertiary/50");
+    style.icon.split(" ").forEach((cls) => icon.classList.add(cls));
+    icon.textContent = status === "Reserved" ? "event_seat" : "directions_car";
+
+    card.dataset.metaInfo = normalizedMeta;
+
+    if (status === "Occupied") {
+      card.dataset.duration = normalizedDuration;
+      card.dataset.expectedTime = normalizedExpected;
+      card.dataset.endsAt = String(Date.now() + (durationSeconds * 1000));
+      card.dataset.remainingSeconds = String(durationSeconds);
+    } else if (status === "Reserved") {
+      card.dataset.duration = "";
+      card.dataset.expectedTime = normalizedExpected;
+      card.dataset.endsAt = "";
+      card.dataset.remainingSeconds = "0";
+    } else {
+      card.dataset.duration = "";
+      card.dataset.expectedTime = "";
+      card.dataset.endsAt = "";
+      card.dataset.remainingSeconds = "0";
+    }
+
+    if (status === "Occupied") {
+      renderOccupiedMeta(card, durationSeconds, normalizedExpected);
+    } else if (status === "Reserved") {
+      metaContainer.innerHTML = "Expected: <span class=\"text-on-surface font-mono\">" + normalizedExpected + "</span>";
+    } else {
+      metaContainer.innerHTML = "Sensor ID: <span class=\"text-on-surface font-mono\">" + normalizedMeta + "</span>";
+    }
+  }
+
+  function getCardStatus(card) {
+    const badge = card.querySelector(".slot-badge") || card.querySelector("div[class*='bg-secondary/10'], div[class*='bg-error/10'], div[class*='bg-tertiary/10']");
+    return badge?.textContent.trim() || "Available";
+  }
+
+  function setActiveFilterButton(filter) {
+    filterButtons.forEach((button) => {
+      const isActive = button.dataset.filter === filter;
+      button.classList.toggle("bg-primary", isActive);
+      button.classList.toggle("text-on-primary", isActive);
+      button.classList.toggle("font-semibold", isActive);
+      button.classList.toggle("bg-surface-container-high", !isActive);
+      button.classList.toggle("text-on-surface-variant", !isActive);
+      button.classList.toggle("font-medium", !isActive);
+    });
+  }
+
+  function updateAllSlotsCount() {
+    if (!allSlotsFilter) {
+      return;
+    }
+
+    const total = slotGrid.querySelectorAll(".slot-card").length;
+    allSlotsFilter.textContent = "All Slots (" + total + ")";
+  }
+
+  function applySlotFilter(filter) {
+    activeFilter = filter;
+    setActiveFilterButton(filter);
+
+    const cards = Array.from(slotGrid.querySelectorAll(".slot-card"));
+    cards.forEach((card) => {
+      const status = getCardStatus(card);
+      const slotId = normalizeSlotId(card.querySelector(".text-2xl")?.textContent || "");
+      const matchesStatus = filter === "All" || status === filter;
+      const matchesSearch = !slotSearchQuery || slotId.includes(slotSearchQuery);
+      const show = matchesStatus && matchesSearch;
+      card.classList.toggle("hidden", !show);
+    });
+
+    if (selectedSlotCard && selectedSlotCard.classList.contains("hidden")) {
+      closeDetails();
+    }
+  }
+
+  function createSlotCard(slotId, status, metaInfo) {
+    const card = document.createElement("div");
+    card.className = "group slot-card bg-surface-container rounded-xl p-5 hover:bg-surface-container-high transition-all cursor-pointer relative overflow-hidden";
+
+    card.innerHTML = [
+      '<div class="flex justify-between items-start mb-6">',
+      '<span class="text-2xl font-headline font-bold text-on-surface-variant">' + slotId + '</span>',
+      '<div class="slot-badge px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">' + status + '</div>',
+      '</div>',
+      '<div class="w-full h-12 bg-surface-container-lowest rounded-lg border slot-icon-wrap flex items-center justify-center">',
+      '<span class="material-symbols-outlined text-3xl">directions_car</span>',
+      '</div>',
+      '<div class="mt-4 flex justify-between items-end">',
+      '<div class="text-xs text-on-surface-variant">Sensor ID: <span class="text-on-surface font-mono">N/A</span></div>',
+      '<button class="slot-details-btn text-primary hover:underline text-xs font-bold" type="button">Details</button>',
+      '</div>'
+    ].join("");
+
+    updateCardStatus(card, status, metaInfo || "N/A", slotDurationInput.value, "");
+    bindCard(card);
+    return card;
+  }
+
+  function normalizeSlotId(slotId) {
+    return slotId.trim().toUpperCase();
+  }
+
+  function compareSlotIds(a, b) {
+    return Number(a.replace("P", "")) - Number(b.replace("P", ""));
+  }
+
+  function getDefaultSlotState(totalSlots) {
+    const result = [];
+    for (let index = 1; index <= totalSlots; index += 1) {
+      result.push({
+        slotId: "P" + String(index).padStart(2, "0"),
+        status: "Available",
+        metaInfo: "SN-" + String(500 + index),
+        duration: "",
+        expectedTime: "",
+        endsAt: "",
+        remainingSeconds: 0
+      });
+    }
+    return result;
+  }
+
+  function loadSlotsFromStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        return null;
+      }
+
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) {
+        return null;
+      }
+
+      return parsed
+        .filter((slot) => slot && typeof slot.slotId === "string")
+        .map((slot) => ({
+          slotId: normalizeSlotId(slot.slotId),
+          status: slot.status || "Available",
+          metaInfo: slot.metaInfo || "N/A",
+          duration: slot.duration || "",
+          expectedTime: slot.expectedTime || "",
+          endsAt: slot.endsAt || "",
+          remainingSeconds: Number(slot.remainingSeconds || 0)
+        }));
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function captureSlotsFromGrid() {
+    return Array.from(slotGrid.querySelectorAll(".slot-card")).map((card) => ({
+      slotId: normalizeSlotId(card.querySelector(".text-2xl")?.textContent || ""),
+      status: getCardStatus(card),
+      metaInfo: card.dataset.metaInfo || "N/A",
+      duration: card.dataset.duration || "",
+      expectedTime: card.dataset.expectedTime || "",
+      endsAt: card.dataset.endsAt || "",
+      remainingSeconds: Number(card.dataset.remainingSeconds || "0")
+    })).sort((a, b) => compareSlotIds(a.slotId, b.slotId));
+  }
+
+  function saveSlotsToStorage() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(captureSlotsFromGrid()));
+  }
+
+  function normalizeSlotsPayload(slotList, totalSlots) {
+    const map = new Map();
+    getDefaultSlotState(totalSlots).forEach((slot) => map.set(slot.slotId, slot));
+    slotList.forEach((slot) => {
+      const slotId = normalizeSlotId(slot.slotId || "");
+      if (!map.has(slotId)) {
+        return;
+      }
+
+      map.set(slotId, {
+        slotId,
+        status: slot.status || "Available",
+        metaInfo: slot.metaInfo || map.get(slotId).metaInfo,
+        duration: slot.duration || "",
+        expectedTime: slot.expectedTime || "",
+        endsAt: slot.endsAt || "",
+        remainingSeconds: Number(slot.remainingSeconds || 0)
+      });
+    });
+
+    return Array.from(map.values()).sort((a, b) => compareSlotIds(a.slotId, b.slotId));
+  }
+
+  function renderSlotsFromState(slotList) {
+    const normalizedSlots = normalizeSlotsPayload(slotList, TOTAL_SLOTS);
+    slotGrid.innerHTML = "";
+
+    normalizedSlots.forEach((slot) => {
+      const card = createSlotCard(slot.slotId, slot.status, slot.metaInfo);
+      updateCardStatus(card, slot.status, slot.metaInfo, slot.duration, slot.expectedTime);
+
+      if (slot.status === "Occupied" && slot.endsAt) {
+        const endsAt = Number(slot.endsAt);
+        if (endsAt > Date.now()) {
+          card.dataset.endsAt = String(endsAt);
+          card.dataset.remainingSeconds = String(Math.max(0, Math.ceil((endsAt - Date.now()) / 1000)));
+          renderOccupiedMeta(card, Number(card.dataset.remainingSeconds), card.dataset.expectedTime || "N/A");
+        }
+      }
+
+      slotGrid.appendChild(card);
+    });
+
+    updateAllSlotsCount();
+    applySlotFilter(activeFilter);
+  }
+
+  function showFloatingToast(message) {
+    let toast = document.getElementById("floatingToast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "floatingToast";
+      toast.className = "fixed top-6 right-6 z-[80] max-w-xs rounded-xl border border-error/30 bg-surface-container px-4 py-3 text-sm text-on-surface shadow-2xl transition-all duration-300 opacity-0 translate-y-2 pointer-events-none";
+      document.body.appendChild(toast);
+    }
+
+    toast.textContent = message;
+    toast.classList.remove("opacity-0", "translate-y-2");
+    toast.classList.add("opacity-100", "translate-y-0");
+
+    if (toastHideTimeout) {
+      clearTimeout(toastHideTimeout);
+    }
+
+    toastHideTimeout = setTimeout(() => {
+      toast.classList.remove("opacity-100", "translate-y-0");
+      toast.classList.add("opacity-0", "translate-y-2");
+    }, 2400);
+  }
+
+  function renderNotifications() {
+    const count = notifications.length;
+    notificationsBadge.textContent = String(count);
+    notificationsBadge.classList.toggle("hidden", count === 0);
+    notificationsBadge.classList.toggle("flex", count > 0);
+
+    if (!count) {
+      notificationsList.innerHTML = '<p class="px-3 py-2 text-xs text-on-surface-variant">No notifications yet.</p>';
+      return;
+    }
+
+    notificationsList.innerHTML = notifications.map((entry) => {
+      return [
+        '<div class="px-3 py-2 rounded-lg hover:bg-surface-container-high text-xs">',
+        '<p class="text-on-surface font-medium">' + entry.message + '</p>',
+        '<p class="text-on-surface-variant mt-1">' + entry.time + '</p>',
+        '</div>'
+      ].join("");
+    }).join("");
+  }
+
+  function addNotification(message) {
+    const now = new Date();
+    notifications.unshift({
+      message,
+      time: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+    });
+
+    if (notifications.length > 30) {
+      notifications = notifications.slice(0, 30);
+    }
+
+    renderNotifications();
+  }
+
+  function startCountdownEngine() {
+    if (countdownTimer) {
+      clearInterval(countdownTimer);
+    }
+
+    countdownTimer = setInterval(() => {
+      const now = Date.now();
+      const occupiedCards = Array.from(slotGrid.querySelectorAll(".slot-card")).filter((card) => getCardStatus(card) === "Occupied");
+
+      occupiedCards.forEach((card) => {
+        const endsAt = Number(card.dataset.endsAt || "0");
+        const expected = card.dataset.expectedTime || "N/A";
+
+        if (!endsAt) {
+          const fallbackDuration = parseDurationToSeconds(card.dataset.duration || "00:00");
+          card.dataset.endsAt = String(now + (fallbackDuration * 1000));
+          card.dataset.remainingSeconds = String(fallbackDuration);
+          renderOccupiedMeta(card, fallbackDuration, expected);
+          return;
+        }
+
+        const remainingSeconds = Math.max(0, Math.ceil((endsAt - now) / 1000));
+        card.dataset.remainingSeconds = String(remainingSeconds);
+        renderOccupiedMeta(card, remainingSeconds, expected);
+
+        if (remainingSeconds === 0) {
+          const slotId = card.querySelector(".text-2xl")?.textContent.trim() || "Slot";
+          const message = slotId + " time expired";
+          showFloatingToast(message);
+          addNotification(message);
+          card.classList.add("ring-2", "ring-error/60");
+
+          setTimeout(() => {
+            card.classList.remove("ring-2", "ring-error/60");
+          }, 1800);
+
+          updateCardStatus(card, "Reserved", card.dataset.metaInfo || "N/A", "", card.dataset.expectedTime || "N/A");
+          applySlotFilter(activeFilter);
+          saveSlotsToStorage();
+
+          if (selectedSlotCard === card) {
+            openDetails(card);
+          }
+        }
+      });
+    }, 1000);
+  }
+
+  function findCardBySlotId(slotId) {
+    const normalized = normalizeSlotId(slotId);
+    return Array.from(slotGrid.querySelectorAll(".slot-card")).find((card) => {
+      const value = card.querySelector(".text-2xl")?.textContent || "";
+      return normalizeSlotId(value) === normalized;
+    });
+  }
+
+  function ensureTotalSlotCards(totalSlots) {
+    const existingIds = new Set(
+      Array.from(slotGrid.querySelectorAll(".slot-card .text-2xl"))
+        .map((el) => normalizeSlotId(el.textContent || ""))
+        .filter(Boolean)
+    );
+
+    for (let index = 1; index <= totalSlots; index += 1) {
+      const slotId = "P" + String(index).padStart(2, "0");
+      if (existingIds.has(slotId)) {
+        continue;
+      }
+
+      const card = createSlotCard(slotId, "Available", "SN-" + String(500 + index));
+      slotGrid.appendChild(card);
+    }
+  }
+
+  function bindCard(card) {
+    const currentStatus = getCardStatus(card);
+    const infoText = card.querySelector(".text-xs.text-on-surface-variant")?.textContent.trim() || "";
+
+    if (currentStatus === "Available") {
+      const sensor = infoText.split(":")[1]?.trim() || "N/A";
+      updateCardStatus(card, currentStatus, sensor, "", "");
+    } else if (currentStatus === "Reserved") {
+      const expected = infoText.split(":")[1]?.trim() || "N/A";
+      updateCardStatus(card, currentStatus, "", "", expected);
+    } else {
+      const durationMatch = infoText.match(/Duration:\s*([0-9]{1,2}:[0-9]{2})h?/i);
+      const expectedMatch = infoText.match(/Expected:\s*([0-9]{1,2}:[0-9]{2})/i);
+      updateCardStatus(card, currentStatus, "", durationMatch ? durationMatch[1] : "00:00", expectedMatch ? expectedMatch[1] : "N/A");
+    }
+
+    const detailsButton = card.querySelector(".slot-details-btn");
+    if (detailsButton) {
+      detailsButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        openDetails(card);
+      });
+    }
+
+    card.addEventListener("click", () => openBookingModalForCard(card));
+  }
+
+  Array.from(slotGrid.querySelectorAll(".slot-card")).forEach(bindCard);
+  ensureTotalSlotCards(TOTAL_SLOTS);
+  const storedSlots = loadSlotsFromStorage();
+  if (storedSlots && storedSlots.length) {
+    renderSlotsFromState(storedSlots);
+  } else {
+    saveSlotsToStorage();
+  }
+  startCountdownEngine();
+
+  window.addEventListener("beforeunload", () => {
+    if (countdownTimer) {
+      clearInterval(countdownTimer);
+    }
+  }, { once: true });
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      applySlotFilter(button.dataset.filter || "All");
+    });
+  });
+
+  if (slotSearchInput) {
+    slotSearchInput.addEventListener("input", () => {
+      slotSearchQuery = normalizeSlotId(slotSearchInput.value || "");
+      applySlotFilter(activeFilter);
+    });
+  }
+
+  if (notificationsBtn) {
+    notificationsBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      notificationsPanel.classList.toggle("hidden");
+    });
+  }
+
+  if (clearNotificationsBtn) {
+    clearNotificationsBtn.addEventListener("click", () => {
+      notifications = [];
+      renderNotifications();
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    if (!notificationsPanel || notificationsPanel.classList.contains("hidden")) {
+      return;
+    }
+
+    const clickedInside = notificationsPanel.contains(event.target) || notificationsBtn.contains(event.target);
+    if (!clickedInside) {
+      notificationsPanel.classList.add("hidden");
+    }
+  });
+
+  renderNotifications();
+
+  updateAllSlotsCount();
+  applySlotFilter("All");
+
+  closeDetailsPanel.addEventListener("click", closeDetails);
+
+  function openBookingModalForCard(card) {
+    if (!card) {
+      return;
+    }
+
+    selectedSlotCard = card;
+    const slotId = card.querySelector(".text-2xl")?.textContent.trim() || "";
+    const status = getCardStatus(card);
+    const metaText = card.dataset.metaInfo || "";
+    const durationText = card.dataset.duration || "";
+
+    addSlotModal.classList.remove("hidden");
+    addSlotModal.classList.add("flex");
+    slotIdInput.value = slotId;
+    slotStatusInput.value = status;
+    slotMetaInput.value = metaText;
+    slotDurationInput.value = durationText;
+    slotStatusInput.focus();
+  }
+
+  changeStatusFromDetails.addEventListener("click", () => {
+    if (!selectedSlotCard) {
+      return;
+    }
+
+    openBookingModalForCard(selectedSlotCard);
+  });
+
+  function closeSlotModal() {
+    addSlotModal.classList.add("hidden");
+    addSlotModal.classList.remove("flex");
+    slotForm.reset();
+  }
+
+  closeAddSlotModal.addEventListener("click", closeSlotModal);
+
+  addSlotModal.addEventListener("click", (event) => {
+    if (event.target === addSlotModal) {
+      closeSlotModal();
+    }
+  });
+
+  slotForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const slotId = normalizeSlotId(slotIdInput.value);
+    const status = slotStatusInput.value;
+    const metaInfo = slotMetaInput.value.trim();
+    const duration = normalizeDuration(slotDurationInput.value);
+
+    if (!slotId) {
+      return;
+    }
+
+    if (status === "Occupied" && !duration) {
+      showFloatingToast("Please enter duration in HH:MM format.");
+      return;
+    }
+
+    const card = findCardBySlotId(slotId);
+    if (!card) {
+      showFloatingToast("Slot not found.");
+      return;
+    }
+
+    updateCardStatus(card, status, metaInfo, duration, "");
+
+    applySlotFilter(activeFilter);
+    openDetails(card);
+    saveSlotsToStorage();
+    closeSlotModal();
+  });
+</script>
+</body></html>
